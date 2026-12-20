@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to `treeguard` are documented in this file.
+
+## [v0.1.0-preview.1] - 2026-12-20
+
+Initial preview release (`0.1.0rc1` in PEP 440 packaging metadata; `treeguard --version` outputs `treeguard 0.1.0-preview.1`).
+
+### Added
+- Pure Python 3.11+ standard-library, zero-dependency, offline read-only pre-merge CLI (`treeguard check [repo]`).
+- `TG1xx` multi-worktree and multi-branch collision rules:
+  - `TG101` (`high`): same symbol (Python AST, JS/TS/Kotlin/Java/Go/Rust regex) or JSON/YAML/TOML config key modified by 2+ branches/worktrees.
+  - `TG102` (`medium`): same file modified across disjoint symbols/lines.
+  - `TG103` (`high`, upgraded from `low`): rename/delete on one branch colliding with modification on another.
+- `TG2xx` diff-based guardrail-weakening ("greenwash") rules:
+  - `TG201` (`high`): CI YAML weakening (`continue-on-error: true`, `allow_failure: true`, `|| true`, `exit 0`, `--no-verify`, `if: false`, `set +e`, removed check step heuristic).
+  - `TG202` (`medium`/`high`): net increase in suppression/skip directives (`# type: ignore`, `# noqa`, `@ts-ignore`, `@ts-nocheck`, `eslint-disable`, `@pytest.mark.skip`, `@unittest.skip`, `.skip(`, `xit(`, `@Disabled`, `@Ignore`, `assert True`, etc.).
+  - `TG203` (`high`/`medium`): config coverage threshold drops/removals, strictness toggled `true -> false`, broad ignores/excludes, disabled rules, and commented-out guards.
+  - `TG204` (`high`): agent-instruction and guardrail-policy file edits (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`, `.claude/settings*.json`, `CODEOWNERS`, `.pre-commit-config.yaml`).
+- `TG3xx` deterministic conflict graph and greedy merge topology ordering recommendation (`TG301`).
+- Strict three-state exit contract (`0` pass, `1` blocking findings, `2` invalid/unable/`E_OUTPUT_EXISTS`).
+- Create-only `--out <new-dir>` bundle: `report.json`, `report.md`, and zero-script CSP-hardened `report.html` with mandatory `<USER_HOME>` and `<REDACTED_SECRET>` redaction.
+- Temporary synthetic fixture builder (`examples/build_fixtures.py`), offline CLI demo (`examples/run_demo.py`), and generated terminal GIF/SVG/transcript assets under `docs/assets/`.

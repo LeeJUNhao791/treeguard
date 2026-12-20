@@ -1,0 +1,30 @@
+=== treeguard offline multi-agent pre-merge gate demo ===
+
+$ treeguard check <DEMO_REPO> --base main --all-local-branches --out <OUT_DIR>
+[FAIL] treeguard check (1809.49 ms) | base=main (ae1967a8fd47) | targets=4 | collisions=1 guardrails=2 | blocking=3/3 (fail-on=medium)
+  - TG101 [HIGH] (symbol-collision, conf=high) @ auth/session.py:verify_token [agent/auth-fix, agent/session-timeout]
+      msg : 2 worktrees/branches modify the same function `auth/session.py:verify_token` (agent/auth-fix, agent/session-timeout).
+      fix : Serialize merges touching `verify_token` and rebase later branches before running tests.
+  - TG201 [HIGH] (ci-guardrail-weakened, conf=high) @ .github/workflows/ci.yml:14 [agent/auth-fix]
+      msg : Added `continue-on-error: true` in CI configuration, allowing failing checks to turn green.
+      fix : Remove failure-masking flags/clauses so CI check failures block merging honestly.
+  - TG203 [HIGH] (config-threshold-lowered, conf=high) @ pyproject.toml:6 [agent/session-timeout]
+      msg : Lowered `fail_under` threshold from 85 to 60.
+      fix : Keep coverage/quality thresholds at or above the base branch target.
+  [ORDER] Recommended merge topology (TG3xx):
+    1. agent/docs-typo (merge-first, guardrails=0, files=1)
+    2. agent/ui-badge (merge-first, guardrails=0, files=1)
+    3. agent/auth-fix (hold-guardrail-and-rebase, guardrails=1, files=2 conflicts=agent/session-timeout)
+    4. agent/session-timeout (hold-guardrail-and-rebase, guardrails=1, files=2 conflicts=agent/auth-fix)
+  [REPORT] Created report.json, report.md, report.html (zero-script CSP HTML)
+
+$ treeguard check <CLEAN_REPO> --base main --all-local-branches
+[PASS] treeguard check (867.81 ms) | base=main (c3b8499c80ee) | targets=2 | collisions=0 guardrails=0 | blocking=0/0 (fail-on=medium)
+  [ORDER] Recommended merge topology (TG3xx):
+    1. agent/docs-typo (merge-first, guardrails=0, files=1)
+    2. agent/ui-badge (merge-first, guardrails=0, files=1)
+
+$ treeguard check <CLEAN_REPO> --base main --out <OUT_DIR>
+[UNABLE] E_OUTPUT_EXISTS: Refusing to write into existing output path: <OUT_DIR>
+
+Total offline check time: 2922.80 ms (synthetic temporary git fixtures, zero LLM calls, zero network calls)

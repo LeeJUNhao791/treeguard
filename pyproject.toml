@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "treeguard"
+version = "0.1.0rc1"
+description = "Offline deterministic pre-merge gate for parallel AI coding agents: detect multi-worktree symbol collisions (TG1xx), CI/lint/test/policy greenwashing (TG2xx), and low-conflict merge topology ordering (TG3xx)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "LeeJUNhao791"}]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Version Control :: Git",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/LeeJUNhao791/treeguard"
+Repository = "https://github.com/LeeJUNhao791/treeguard"
+Issues = "https://github.com/LeeJUNhao791/treeguard/issues"
+
+[project.scripts]
+treeguard = "treeguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

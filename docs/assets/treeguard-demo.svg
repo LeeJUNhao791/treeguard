@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="treeguard catches multi-agent symbol collisions and CI greenwashing vs clean disjoint branches">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#111933"/>
+    </linearGradient>
+    <linearGradient id="accentGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="accentRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="440" rx="16" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="957" height="437" rx="15" fill="none" stroke="#253252" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="48" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700">treeguard</text>
+  <rect x="180" y="27" width="148" height="26" rx="13" fill="#1e293b" stroke="#334155"/>
+  <text x="254" y="44" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">v0.1.0-preview.1</text>
+  <text x="36" y="76" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">Pre-merge gate for parallel AI coding agents: symbol collisions, greenwashing &amp; merge topology</text>
+
+  <!-- Left Panel: Colliding + Greenwashed -->
+  <rect x="36" y="102" width="420" height="248" rx="12" fill="#0f172a" stroke="#7f1d1d" stroke-width="1.5"/>
+  <rect x="52" y="118" width="286" height="24" rx="6" fill="#450a0a"/>
+  <text x="195" y="134" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">PARALLEL WORKTREES + GREENWASH</text>
+  <text x="52" y="170" fill="#f87171" font-family="ui-monospace, Consolas, monospace" font-size="22" font-weight="700">FAIL (exit 1)</text>
+  <rect x="278" y="146" width="162" height="28" rx="8" fill="#7f1d1d"/>
+  <text x="359" y="165" text-anchor="middle" fill="#fee2e2" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">3 rules / 3 hits</text>
+  <text x="52" y="192" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="12">&lt;DEMO_REPO&gt; --all-local-branches (2068.2 ms)</text>
+
+  <rect x="52" y="210" width="388" height="12" rx="6" fill="#1e293b"/>
+  <rect x="52" y="210" width="388" height="12" rx="6" fill="url(#accentRed)"/>
+
+  <text x="52" y="246" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="12">TG101 [HIGH]: auth/session.py:verify_token collision</text>
+  <text x="52" y="270" fill="#fde68a" font-family="ui-monospace, Consolas, monospace" font-size="12">TG201 [HIGH]: ci.yml continue-on-error: true</text>
+  <text x="52" y="294" fill="#fca5a5" font-family="ui-monospace, Consolas, monospace" font-size="12">TG203 [HIGH]: pyproject fail_under 85 -&gt; 60</text>
+  <text x="52" y="318" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="12">TG301: docs-typo, ui-badge first; hold colliding</text>
+
+  <!-- Center Arrow -->
+  <polygon points="468,214 494,226 468,238" fill="#38bdf8"/>
+
+  <!-- Right Panel: Clean Disjoint -->
+  <rect x="504" y="102" width="420" height="248" rx="12" fill="#0f172a" stroke="#134e4a" stroke-width="1.5"/>
+  <rect x="520" y="118" width="234" height="24" rx="6" fill="#064e3b"/>
+  <text x="637" y="134" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">DISJOINT CLEAN BRANCHES</text>
+  <text x="520" y="170" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="22" font-weight="700">PASS (exit 0)</text>
+  <rect x="772" y="146" width="136" height="28" rx="8" fill="#065f46"/>
+  <text x="840" y="165" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">0 findings</text>
+  <text x="520" y="192" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="12">&lt;CLEAN_REPO&gt; --all-local-branches (854.6 ms)</text>
+
+  <rect x="520" y="210" width="388" height="12" rx="6" fill="#1e293b"/>
+  <rect x="520" y="210" width="388" height="12" rx="6" fill="url(#accentGreen)"/>
+
+  <text x="520" y="246" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="12">agent/docs-typo touches README.md only</text>
+  <text x="520" y="270" fill="#cbd5e1" font-family="ui-monospace, Consolas, monospace" font-size="12">agent/ui-badge touches ui/badge.py only</text>
+  <text x="520" y="294" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12">0 TG1xx collisions &middot; 0 TG2xx guardrail hits</text>
+  <text x="520" y="318" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="12">Create-only: JSON / MD / zero-script CSP HTML</text>
+
+  <!-- Footer Metrics Strip -->
+  <rect x="36" y="370" width="888" height="46" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="56" y="398" fill="#38bdf8" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600">Pure Python 3.11+ stdlib</text>
+  <text x="246" y="398" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="12">|</text>
+  <text x="264" y="398" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12">Read-only git (0 LLM / net)</text>
+  <text x="478" y="398" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="12">|</text>
+  <text x="496" y="398" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12">TG1xx / TG2xx / TG3xx</text>
+  <text x="688" y="398" fill="#64748b" font-family="ui-monospace, Consolas, monospace" font-size="12">|</text>
+  <text x="706" y="398" fill="#34d399" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600">Exit codes: 0 / 1 / 2</text>
+</svg>
