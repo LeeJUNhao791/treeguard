@@ -8,7 +8,7 @@
 
 **面向并行 AI 编程智能体的离线确定性合入前门禁：检出跨 worktree/多分支符号级冲突（`TG1xx`）、`git diff` 中静默削弱 CI/lint/测试/智能体规则的“假绿”行为（`TG2xx`），并输出低冲突合入拓扑顺序建议（`TG3xx`）——零依赖、零 LLM 调用。**
 
-> 建议在全新虚拟环境中安装 `v0.1.0`（`pip install .` 或可编辑安装）。GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`treeguard --version` 输出 `treeguard 0.1.0`。
+> 发布至 PyPI 后可直接安装 `v0.1.0`（`pip install treeguard` / `uvx treeguard`），也可在全新虚拟环境中从源码安装（`pip install .`）。GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`treeguard --version` 输出 `treeguard 0.1.0`。
 
 *纯 Python 3.11+ 标准库 &middot; 零第三方运行时依赖 &middot; 只读 `git` 执行（`GIT_OPTIONAL_LOCKS=0`）&middot; 跨平台（Linux / macOS / Windows）*
 
@@ -37,6 +37,14 @@
 
 ## 15 秒快速上手
 
+### 从 PyPI 安装（发布后可用）
+
+```bash
+# 安装到虚拟环境，或通过 uvx 临时运行
+pip install treeguard
+uvx treeguard --version
+```
+
 ### 免安装直接运行
 
 ```bash
@@ -44,7 +52,7 @@ PYTHONPATH=src python -B -m treeguard --version
 python -B examples/run_demo.py
 ```
 
-### 可选本地安装
+### 源码 / 可编辑安装
 
 ```bash
 python -m pip install --no-deps -e .

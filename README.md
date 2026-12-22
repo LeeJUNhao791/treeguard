@@ -8,7 +8,7 @@
 
 **Offline deterministic pre-merge gate for parallel AI coding agents: catch cross-worktree symbol collisions (`TG1xx`), silent CI/lint/test/agent-policy greenwashing (`TG2xx`), and emit low-conflict merge topology ordering (`TG3xx`) — zero dependencies, zero LLM calls.**
 
-> Install `v0.1.0` in a fresh virtual environment (`pip install .` or editable install). GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `treeguard --version` prints `treeguard 0.1.0`.
+> Install `v0.1.0` via PyPI once published (`pip install treeguard` / `uvx treeguard`) or from source in a fresh virtual environment (`pip install .`). GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `treeguard --version` prints `treeguard 0.1.0`.
 
 *Pure Python 3.11+ standard library &middot; Zero third-party runtime dependencies &middot; Read-only `git` execution (`GIT_OPTIONAL_LOCKS=0`) &middot; Cross-platform (Linux, macOS, Windows)*
 
@@ -37,6 +37,14 @@ When multiple AI coding agents work in parallel `git worktree` checkouts or feat
 
 ## 15-Second Quickstart
 
+### Install from PyPI (once published)
+
+```bash
+# Install into a virtual environment, or run ephemerally with uvx
+pip install treeguard
+uvx treeguard --version
+```
+
 ### Run without installing
 
 ```bash
@@ -44,7 +52,7 @@ PYTHONPATH=src python -B -m treeguard --version
 python -B examples/run_demo.py
 ```
 
-### Editable install (optional)
+### Source / editable install
 
 ```bash
 python -m pip install --no-deps -e .
