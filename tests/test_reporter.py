@@ -16,7 +16,7 @@ class ReporterTests(unittest.TestCase):
         fake_user = "C:\\Users\\alice\\secret-proj"
         fake_tok = "ghp_" + "AbCdEf1234567890"
         return {
-            "treeguard_version": "0.1.0-preview.1",
+            "treeguard_version": "0.1.0",
             "repo": fake_user,
             "base": "main",
             "base_sha": "abcdef123456",

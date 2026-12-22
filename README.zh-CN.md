@@ -1,14 +1,14 @@
 # treeguard
 
 [![CI](https://github.com/LeeJUNhao791/treeguard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/treeguard/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/treeguard?include_prereleases)](https://github.com/LeeJUNhao791/treeguard/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/treeguard)](https://github.com/LeeJUNhao791/treeguard/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.md) | **简体中文**
 
 **面向并行 AI 编程智能体的离线确定性合入前门禁：检出跨 worktree/多分支符号级冲突（`TG1xx`）、`git diff` 中静默削弱 CI/lint/测试/智能体规则的“假绿”行为（`TG2xx`），并输出低冲突合入拓扑顺序建议（`TG3xx`）——零依赖、零 LLM 调用。**
 
-> 请在全新虚拟环境中安装此 GitHub 预览版。GitHub 标签 `v0.1.0-preview.1` 在 PEP 440 `pyproject.toml` 中规范化为 `0.1.0rc1`；`treeguard --version` 输出 `treeguard 0.1.0-preview.1`。
+> 建议在全新虚拟环境中安装 `v0.1.0`（`pip install .` 或可编辑安装）。GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`treeguard --version` 输出 `treeguard 0.1.0`。
 
 *纯 Python 3.11+ 标准库 &middot; 零第三方运行时依赖 &middot; 只读 `git` 执行（`GIT_OPTIONAL_LOCKS=0`）&middot; 跨平台（Linux / macOS / Windows）*
 
@@ -86,7 +86,7 @@ treeguard check . --base main --fail-on high
 | 命令 | 用途 | 关键参数 |
 | --- | --- | --- |
 | `treeguard check [repo]` | 相对 `--base` 只读预检 worktree 与/或分支 | `--base <ref>`, `--branches <b1,b2,...>`, `--all-local-branches`, `--no-worktrees`, `--out <new-dir>`, `--format text\|json`, `--fail-on high\|medium\|low`, `--max-file-bytes N`, `--max-files N` |
-| `treeguard --version` | 输出已安装版本号（`treeguard 0.1.0-preview.1`）并退出 `0` | — |
+| `treeguard --version` | 输出已安装版本号（`treeguard 0.1.0`）并退出 `0` | — |
 
 ### 三态退出码契约
 

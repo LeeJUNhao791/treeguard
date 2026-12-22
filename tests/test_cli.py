@@ -19,7 +19,7 @@ class CliTests(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             rc = cli_main(["--version"])
         self.assertEqual(rc, 0)
-        self.assertEqual(buf.getvalue().strip(), "treeguard 0.1.0-preview.1")
+        self.assertEqual(buf.getvalue().strip(), "treeguard 0.1.0")
 
     def test_exit_codes_0_1_2_and_json_contract(self) -> None:
         with tempfile.TemporaryDirectory(prefix="tg_cli_") as tmp:

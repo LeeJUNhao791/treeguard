@@ -1,14 +1,14 @@
 # treeguard
 
 [![CI](https://github.com/LeeJUNhao791/treeguard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/treeguard/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/treeguard?include_prereleases)](https://github.com/LeeJUNhao791/treeguard/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/treeguard)](https://github.com/LeeJUNhao791/treeguard/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **English** | [简体中文](README.zh-CN.md)
 
 **Offline deterministic pre-merge gate for parallel AI coding agents: catch cross-worktree symbol collisions (`TG1xx`), silent CI/lint/test/agent-policy greenwashing (`TG2xx`), and emit low-conflict merge topology ordering (`TG3xx`) — zero dependencies, zero LLM calls.**
 
-> Install this GitHub preview in a fresh virtual environment. GitHub tag `v0.1.0-preview.1` maps to PEP 440 `0.1.0rc1` in `pyproject.toml`; `treeguard --version` prints `treeguard 0.1.0-preview.1`.
+> Install `v0.1.0` in a fresh virtual environment (`pip install .` or editable install). GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `treeguard --version` prints `treeguard 0.1.0`.
 
 *Pure Python 3.11+ standard library &middot; Zero third-party runtime dependencies &middot; Read-only `git` execution (`GIT_OPTIONAL_LOCKS=0`) &middot; Cross-platform (Linux, macOS, Windows)*
 
@@ -86,7 +86,7 @@ treeguard check . --base main --fail-on high
 | Command | Purpose | Key Flags |
 | --- | --- | --- |
 | `treeguard check [repo]` | Read-only pre-merge check of worktrees and/or branches against `--base` | `--base <ref>`, `--branches <b1,b2,...>`, `--all-local-branches`, `--no-worktrees`, `--out <new-dir>`, `--format text\|json`, `--fail-on high\|medium\|low`, `--max-file-bytes N`, `--max-files N` |
-| `treeguard --version` | Print installed version (`treeguard 0.1.0-preview.1`) and exit `0` | — |
+| `treeguard --version` | Print installed version (`treeguard 0.1.0`) and exit `0` | — |
 
 ### Three-State Exit Contract
 

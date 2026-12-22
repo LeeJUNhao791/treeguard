@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "treeguard"
-version = "0.1.0rc1"
+version = "0.1.0"
 description = "Offline deterministic pre-merge gate for parallel AI coding agents: detect multi-worktree symbol collisions (TG1xx), CI/lint/test/policy greenwashing (TG2xx), and low-conflict merge topology ordering (TG3xx)."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,7 +12,7 @@ license = "MIT"
 authors = [{name = "LeeJUNhao791"}]
 dependencies = []
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Environment :: Console",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",

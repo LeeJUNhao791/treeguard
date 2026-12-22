@@ -2,6 +2,14 @@
 
 All notable changes to `treeguard` are documented in this file.
 
+## [v0.1.0] - 2026-12-22
+
+First stable release (`0.1.0` in `pyproject.toml`; `treeguard --version` outputs `treeguard 0.1.0`).
+
+### Changed
+- Promoted `v0.1.0-preview.1` to stable `v0.1.0` after full unit-test (20/20), three-state exit contract (`0`/`1`/`2`), `<USER_HOME>`/`<REDACTED_SECRET>` redaction, and zero-script CSP HTML report verification.
+- Updated release badges and packaging metadata (`pyproject.toml` `0.1.0`, `Development Status :: 4 - Beta`).
+
 ## [v0.1.0-preview.1] - 2026-12-20
 
 Initial preview release (`0.1.0rc1` in PEP 440 packaging metadata; `treeguard --version` outputs `treeguard 0.1.0-preview.1`).
