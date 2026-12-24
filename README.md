@@ -8,7 +8,7 @@
 
 **Offline deterministic pre-merge gate for parallel AI coding agents: catch cross-worktree symbol collisions (`TG1xx`), silent CI/lint/test/agent-policy greenwashing (`TG2xx`), and emit low-conflict merge topology ordering (`TG3xx`) — zero dependencies, zero LLM calls.**
 
-> Install `v0.1.0` via PyPI once published (`pip install treeguard` / `uvx treeguard`) or from source in a fresh virtual environment (`pip install .`). GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `treeguard --version` prints `treeguard 0.1.0`.
+> Install `v0.1.1` via PyPI once published (`pip install treeguard` / `uvx treeguard`) or from source in a fresh virtual environment (`pip install .`). GitHub tag `v0.1.1` matches `pyproject.toml` `0.1.1`; `treeguard --version` prints `treeguard 0.1.1`.
 
 *Pure Python 3.11+ standard library &middot; Zero third-party runtime dependencies &middot; Read-only `git` execution (`GIT_OPTIONAL_LOCKS=0`) &middot; Cross-platform (Linux, macOS, Windows)*
 
@@ -94,7 +94,7 @@ treeguard check . --base main --fail-on high
 | Command | Purpose | Key Flags |
 | --- | --- | --- |
 | `treeguard check [repo]` | Read-only pre-merge check of worktrees and/or branches against `--base` | `--base <ref>`, `--branches <b1,b2,...>`, `--all-local-branches`, `--no-worktrees`, `--out <new-dir>`, `--format text\|json`, `--fail-on high\|medium\|low`, `--max-file-bytes N`, `--max-files N` |
-| `treeguard --version` | Print installed version (`treeguard 0.1.0`) and exit `0` | — |
+| `treeguard --version` | Print installed version (`treeguard 0.1.1`) and exit `0` | — |
 
 ### Three-State Exit Contract
 

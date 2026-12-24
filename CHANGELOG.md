@@ -2,6 +2,14 @@
 
 All notable changes to `treeguard` are documented in this file.
 
+## [v0.1.1] - 2026-12-24
+
+Maintenance release (`0.1.1` in `pyproject.toml`; `treeguard --version` outputs `treeguard 0.1.1`).
+
+### Changed
+- Aligned `.github/workflows/publish-pypi.yml` (OIDC Trusted Publishing for `treeguard`) and `MANIFEST.in` source-distribution packaging metadata inside the tagged `v0.1.1` release.
+- Bumped package version, CLI `--version` output (`treeguard 0.1.1`), SVG version badge, README references, and unit-test assertions from `0.1.0` to `0.1.1`.
+
 ## [v0.1.0] - 2026-12-22
 
 First stable release (`0.1.0` in `pyproject.toml`; `treeguard --version` outputs `treeguard 0.1.0`).
